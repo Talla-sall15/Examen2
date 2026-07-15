@@ -1,0 +1,16 @@
+<section class="dashboard">
+  <article class="metric-card">
+    <span>Produits</span>
+    <strong>{{ totalProducts() }}</strong>
+  </article>
+
+  <article class="metric-card accent">
+    <span>Valeur du stock</span>
+    <strong>{{ stockValue() | currency: 'XOF' : 'symbol' : '1.0-0' }}</strong>
+  </article>
+
+  <article class="metric-card">
+    <span>Stock bas (&le; 5)</span>
+    <strong>{{ lowStockCount() }}</strong>
+  </article>
+</section>

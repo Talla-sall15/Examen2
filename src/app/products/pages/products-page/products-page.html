@@ -1,0 +1,48 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <h1>Gestion des produits</h1>
+      <p>CRUD complet : Standalone Components, Signals, Signal Forms, Resource API, HttpClient, Interceptor et LocalStorage.</p>
+    </div>
+  </header>
+
+  <app-product-dashboard
+    [totalProducts]="store.totalProducts()"
+    [stockValue]="store.stockValue()"
+    [lowStockCount]="store.lowStockCount()"
+  />
+
+  <div class="filters card">
+    <label class="search">
+      <span>Recherche par libelle</span>
+      <input
+        type="search"
+        [value]="store.search()"
+        (input)="onSearch($event)"
+        placeholder="Rechercher un produit..."
+      />
+    </label>
+
+    <label class="search">
+      <span>Recherche par categorie</span>
+      <select (change)="onCategoryFilterChange($event)">
+        <option value="">Toutes les categories</option>
+        @for (category of categoryStore.categories(); track category.id) {
+          <option [value]="category.id">{{ category.libelle }}</option>
+        }
+      </select>
+    </label>
+  </div>
+
+  <app-product-form
+    [product]="selectedProduct()"
+    (saved)="saveProduct($event)"
+  />
+
+  <app-product-list
+    [products]="store.filteredProducts()"
+    [loading]="store.isLoading()"
+    (edit)="selectProduct($event)"
+    (remove)="deleteProduct($event)"
+  />
+</section>

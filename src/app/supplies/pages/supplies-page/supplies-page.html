@@ -1,0 +1,19 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <h1>Approvisionnement</h1>
+      <p>Enregistrez une reception de stock : la quantite du produit est automatiquement augmentee.</p>
+    </div>
+  </header>
+
+  <div class="dashboard">
+    <article class="metric-card">
+      <span>Total investi</span>
+      <strong>{{ store.totalInvested() | currency: 'XOF' : 'symbol' : '1.0-0' }}</strong>
+    </article>
+  </div>
+
+  <app-supply-form (saved)="createSupply($event)" />
+
+  <app-supply-list [supplies]="store.supplies()" [loading]="store.isLoading()" />
+</section>

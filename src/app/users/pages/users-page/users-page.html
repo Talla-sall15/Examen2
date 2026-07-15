@@ -1,0 +1,20 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <h1>Utilisateurs</h1>
+      <p>Gestion des comptes et des roles (admin, gestionnaire, vendeur).</p>
+    </div>
+  </header>
+
+  <app-user-form
+    [user]="selectedUser()"
+    (saved)="saveUser($event)"
+  />
+
+  <app-user-list
+    [users]="store.users()"
+    [loading]="store.isLoading()"
+    (edit)="selectUser($event)"
+    (remove)="deleteUser($event)"
+  />
+</section>

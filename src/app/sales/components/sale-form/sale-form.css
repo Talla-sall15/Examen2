@@ -1,0 +1,28 @@
+.sale-form {
+  display: grid;
+  gap: 16px;
+}
+
+.sale-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 14px;
+}
+
+.sale-picker label {
+  flex: 1;
+  min-width: 200px;
+}
+
+.sale-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sale-total strong {
+  color: var(--stock-primary-dark);
+  font-size: 1.1rem;
+}

@@ -1,0 +1,20 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <h1>Categories</h1>
+      <p>Organisez vos produits par categorie.</p>
+    </div>
+  </header>
+
+  <app-category-form
+    [category]="selectedCategory()"
+    (saved)="saveCategory($event)"
+  />
+
+  <app-category-list
+    [categories]="store.categories()"
+    [loading]="store.isLoading()"
+    (edit)="selectCategory($event)"
+    (remove)="deleteCategory($event)"
+  />
+</section>

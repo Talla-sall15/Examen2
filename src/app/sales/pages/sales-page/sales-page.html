@@ -1,0 +1,23 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <h1>Ventes</h1>
+      <p>Enregistrez une vente : le stock des produits est automatiquement decremente.</p>
+    </div>
+  </header>
+
+  <div class="dashboard">
+    <article class="metric-card accent">
+      <span>Chiffre d'affaires total</span>
+      <strong>{{ store.totalRevenue() | currency: 'XOF' : 'symbol' : '1.0-0' }}</strong>
+    </article>
+  </div>
+
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
+
+  <app-sale-form (saved)="createSale($event)" />
+
+  <app-sale-list [sales]="store.sales()" [loading]="store.isLoading()" />
+</section>

@@ -1,0 +1,17 @@
+<form class="card form-grid" (submit)="submit($event)">
+  <h2>{{ isEditMode() ? 'Modifier la categorie' : 'Ajouter une categorie' }}</h2>
+
+  <label>
+    <span>Libelle</span>
+    <input type="text" [formField]="categoryForm.libelle" />
+  </label>
+
+  <label>
+    <span>Description</span>
+    <input type="text" [formField]="categoryForm.description" />
+  </label>
+
+  <button type="submit" [disabled]="isInvalid()">
+    {{ isEditMode() ? 'Enregistrer' : 'Ajouter' }}
+  </button>
+</form>

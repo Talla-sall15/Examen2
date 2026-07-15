@@ -1,0 +1,30 @@
+<form class="card form-grid" (submit)="submit($event)">
+  <h2>Nouvel approvisionnement</h2>
+
+  <label>
+    <span>Produit</span>
+    <select (change)="onProductChange($event)">
+      <option value="">Choisir un produit</option>
+      @for (product of productStore.products(); track product.id) {
+        <option [value]="product.id">{{ product.libelle }} (stock actuel : {{ product.qte }})</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    <span>Quantite recue</span>
+    <input type="number" [formField]="supplyForm.quantite" />
+  </label>
+
+  <label>
+    <span>Prix d'achat unitaire</span>
+    <input type="number" [formField]="supplyForm.prixAchat" />
+  </label>
+
+  <label>
+    <span>Fournisseur</span>
+    <input type="text" [formField]="supplyForm.fournisseur" />
+  </label>
+
+  <button type="submit" [disabled]="isInvalid()">Enregistrer l'approvisionnement</button>
+</form>

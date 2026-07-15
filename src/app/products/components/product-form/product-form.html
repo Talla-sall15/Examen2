@@ -1,0 +1,51 @@
+<form class="card form-grid" (submit)="submit($event)">
+  <h2>{{ isEditMode() ? 'Modifier le produit' : 'Ajouter un produit' }}</h2>
+
+  <label>
+    <span>Libelle</span>
+    <input type="text" [formField]="productForm.libelle" />
+  </label>
+
+  <label>
+    <span>Prix</span>
+    <input type="number" [formField]="productForm.prix" />
+  </label>
+
+  <label>
+    <span>Quantite</span>
+    <input type="number" [formField]="productForm.qte" />
+  </label>
+
+  <label>
+    <span>Date de peremption</span>
+    <input type="date" [formField]="productForm.datePeremption" />
+  </label>
+
+  <label>
+    <span>Categorie</span>
+    <select (change)="onCategoryChange($event)">
+      <option [value]="''" [selected]="model().categoryId === null">Sans categorie</option>
+      @for (category of categoryStore.categories(); track category.id) {
+        <option [value]="category.id" [selected]="model().categoryId === category.id">
+          {{ category.libelle }}
+        </option>
+      }
+    </select>
+  </label>
+
+  <label>
+    <span>Image du produit</span>
+    <input type="file" accept="image/*" (change)="onImageSelected($event)" />
+  </label>
+
+  @if (imagePreview()) {
+    <div class="image-preview">
+      <img [src]="imagePreview()" alt="Apercu produit" />
+      <button type="button" class="secondary" (click)="removeImage()">Retirer l'image</button>
+    </div>
+  }
+
+  <button type="submit" [disabled]="isInvalid()">
+    {{ isEditMode() ? 'Enregistrer' : 'Ajouter' }}
+  </button>
+</form>

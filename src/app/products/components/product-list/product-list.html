@@ -1,0 +1,42 @@
+@if (loading()) {
+  <p>Chargement...</p>
+} @else {
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Libelle</th>
+          <th>Categorie</th>
+          <th>Prix</th>
+          <th>Quantite</th>
+          <th>Peremption</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (product of products(); track product.id) {
+          <tr>
+            <td>
+              @if (product.image) {
+                <img class="thumb" [src]="product.image" alt="{{ product.libelle }}" />
+              } @else {
+                <span class="thumb-placeholder">N/A</span>
+              }
+            </td>
+            <td>{{ product.libelle }}</td>
+            <td><span class="badge">{{ categoryStore.categoryLabel(product.categoryId) }}</span></td>
+            <td>{{ product.prix | currency: 'XOF' : 'symbol' : '1.0-0' }}</td>
+            <td>{{ product.qte }}</td>
+            <td>{{ product.datePeremption | date: 'dd/MM/yyyy' }}</td>
+            <td class="actions-cell">
+              <button type="button" class="secondary" (click)="edit.emit(product)">Modifier</button>
+              <button type="button" class="danger" (click)="remove.emit(product.id)">Supprimer</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

@@ -1,0 +1,35 @@
+<section class="login-page">
+  <form class="login-card" (submit)="submit($event)">
+    <div class="brand">
+      <span class="brand-mark">S</span>
+      <div>
+        <h1>Gestion de stock</h1>
+        <p>Gestion des produits, ventes &amp; approvisionnements</p>
+      </div>
+    </div>
+
+    <label>
+      <span>Email</span>
+      <input type="email" [formField]="loginForm.email" placeholder="admin@stock.com" />
+    </label>
+
+    <label>
+      <span>Mot de passe</span>
+      <input type="password" [formField]="loginForm.password" placeholder="********" />
+    </label>
+
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+
+    <button type="submit" [disabled]="submitting()">
+      {{ submitting() ? 'Connexion...' : 'Se connecter' }}
+    </button>
+
+    <p class="hint">
+      Comptes de demo : admin&#64;stock.com / admin123 &middot;
+      vendeur&#64;stock.com / vendeur123 &middot;
+      gestion&#64;stock.com / gestion123
+    </p>
+  </form>
+</section>

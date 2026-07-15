@@ -1,0 +1,60 @@
+<div class="card sale-form">
+  <h2>Nouvelle vente</h2>
+
+  <div class="sale-picker">
+    <label>
+      <span>Produit</span>
+      <select (change)="onSelectProduct($event)">
+        <option value="">Choisir un produit</option>
+        @for (product of productStore.products(); track product.id) {
+          <option [value]="product.id">{{ product.libelle }} (stock : {{ product.qte }})</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      <span>Quantite</span>
+      <input type="number" min="1" [value]="quantity()" (input)="onQuantityChange($event)" />
+    </label>
+
+    <button type="button" (click)="addToCart()">Ajouter au panier</button>
+  </div>
+
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
+
+  @if (cart().length > 0) {
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Produit</th>
+            <th>Prix unitaire</th>
+            <th>Quantite</th>
+            <th>Sous-total</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (line of cart(); track line.productId) {
+            <tr>
+              <td>{{ line.libelle }}</td>
+              <td>{{ line.prixUnitaire | currency: 'XOF' : 'symbol' : '1.0-0' }}</td>
+              <td>{{ line.quantite }}</td>
+              <td>{{ line.quantite * line.prixUnitaire | currency: 'XOF' : 'symbol' : '1.0-0' }}</td>
+              <td>
+                <button type="button" class="danger" (click)="removeLine(line.productId)">Retirer</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sale-total">
+      <strong>Total : {{ total() | currency: 'XOF' : 'symbol' : '1.0-0' }}</strong>
+      <button type="button" (click)="validateSale()">Valider la vente</button>
+    </div>
+  }
+</div>

@@ -1,0 +1,29 @@
+@if (loading()) {
+  <p>Chargement...</p>
+} @else {
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of users(); track user.id) {
+          <tr>
+            <td>{{ user.nom }}</td>
+            <td>{{ user.email }}</td>
+            <td><span class="badge">{{ user.role }}</span></td>
+            <td class="actions-cell">
+              <button type="button" class="secondary" (click)="edit.emit(user)">Modifier</button>
+              <button type="button" class="danger" (click)="remove.emit(user.id)">Supprimer</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

@@ -1,0 +1,38 @@
+<form class="card form-grid" (submit)="submit($event)">
+  <h2>{{ isEditMode() ? "Modifier l'utilisateur" : 'Ajouter un utilisateur' }}</h2>
+
+  <label>
+    <span>Nom</span>
+    <input type="text" [formField]="userForm.nom" />
+  </label>
+
+  <label>
+    <span>Email</span>
+    <input type="email" [formField]="userForm.email" />
+  </label>
+
+  <label>
+    <span>Mot de passe {{ isEditMode() ? '(laisser vide pour ne pas changer)' : '' }}</span>
+    <input
+      type="password"
+      [value]="model().password"
+      (input)="model.update(m => ({ ...m, password: $any($event.target).value }))"
+    />
+  </label>
+
+  <label>
+    <span>Role</span>
+    <select
+      [value]="model().role"
+      (change)="model.update(m => ({ ...m, role: $any($event.target).value }))"
+    >
+      <option value="admin">Administrateur</option>
+      <option value="gestionnaire">Gestionnaire</option>
+      <option value="vendeur">Vendeur</option>
+    </select>
+  </label>
+
+  <button type="submit" [disabled]="isInvalid()">
+    {{ isEditMode() ? 'Enregistrer' : 'Ajouter' }}
+  </button>
+</form>

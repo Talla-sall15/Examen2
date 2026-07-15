@@ -1,0 +1,55 @@
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at top, rgba(15, 92, 76, 0.12), transparent 60%), var(--stock-bg);
+}
+
+.login-card {
+  width: min(400px, calc(100% - 32px));
+  background: var(--stock-surface);
+  border: 1px solid var(--stock-border);
+  border-radius: var(--stock-radius);
+  box-shadow: var(--stock-shadow);
+  padding: 32px;
+  display: grid;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--stock-primary);
+  color: var(--stock-accent);
+  font-weight: 800;
+  font-size: 1.3rem;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: var(--stock-primary-dark);
+}
+
+.brand p {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: var(--stock-muted);
+}
+
+.hint {
+  font-size: 0.75rem;
+  color: var(--stock-muted);
+  text-align: center;
+  margin: 4px 0 0;
+}
